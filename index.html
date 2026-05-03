@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kavin - Premium Car Sales</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>K</h1>
+                    <span>Kavin</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#home">Home</a>
+                    <a href="#inventory">Inventory</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <img src="src/images/luxury-car-showroom.jpg" alt="Luxury car showroom" class="hero-image">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Discover Your Perfect Drive</h1>
+                <p>Premium vehicles handpicked for quality, performance, and luxury</p>
+                <a href="#inventory" class="btn btn-primary">Explore Inventory</a>
+            </div>
+        </section>
+
+        <!-- Featured Vehicles -->
+        <section class="featured" id="inventory">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured Vehicles</h2>
+                    <p>Hand-selected luxury and performance cars</p>
+                </div>
+                <div class="car-grid" id="featured-cars">
+                    <!-- Cars will be populated by JavaScript -->
+                </div>
+                <div class="text-center">
+                    <a href="#inventory" class="btn btn-outline">View All Vehicles</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services">
+            <div class="container">
+                <h2 class="text-center">Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🔍</div>
+                        <h3>Expert Inspection</h3>
+                        <p>Every vehicle undergoes rigorous testing and inspection</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">💳</div>
+                        <h3>Financing Options</h3>
+                        <p>Flexible payment plans and financing available</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">✓</div>
+                        <h3>Extended Warranty</h3>
+                        <p>Comprehensive warranty coverage on all vehicles</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Find Your Next Vehicle?</h2>
+                <p>Browse our collection of premium vehicles or contact us for a personalized consultation</p>
+                <div class="cta-buttons">
+                    <a href="#inventory" class="btn btn-secondary">Shop Now</a>
+                    <a href="#contact" class="btn btn-outline-light">Contact Us</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Car Inventory Modal -->
+        <div id="inventory-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="modal-car-details"></div>
+            </div>
+        </div>
+
+        <!-- All Cars Section (Hidden by default) -->
+        <section class="all-cars" id="all-inventory">
+            <div class="container">
+                <h2>All Vehicles</h2>
+                <div class="filters">
+                    <input type="text" id="search-box" placeholder="Search by make or model...">
+                    <select id="price-filter">
+                        <option value="">All Prices</option>
+                        <option value="50000">Under $50,000</option>
+                        <option value="75000">$50,000 - $75,000</option>
+                        <option value="100000">$75,000 - $100,000</option>
+                        <option value="999999">Over $100,000</option>
+                    </select>
+                </div>
+                <div class="car-grid" id="all-cars"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <h2>About Kavin</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Our Mission</h3>
+                        <p>At Kavin, we believe that finding the perfect vehicle shouldn't be complicated. Founded in 2015, we've built our reputation on transparency, quality, and customer satisfaction.</p>
+                        <p>Every car in our inventory is carefully inspected and tested to ensure it meets our high standards. We're committed to providing our customers with premium vehicles at competitive prices.</p>
+                    </div>
+                    <img src="src/images/luxury-car-showroom.jpg" alt="Kavin premium vehicles" class="about-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p><strong>Email:</strong> info@kavin.com</p>
+                        <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                        <p><strong>Address:</strong> 123 Luxury Lane, Premium City, PC 12345</p>
+                        <p><strong>Hours:</strong> Mon-Sat: 9AM-6PM, Sun: 10AM-4PM</p>
+                    </div>
+                    <form class="contact-form" id="contact-form">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard (Password Protected) -->
+        <section class="admin-section" id="admin">
+            <div class="container">
+                <h2>Admin Dashboard</h2>
+                <button class="btn btn-primary" onclick="toggleAdminPanel()">Toggle Admin Panel</button>
+                <div id="admin-panel" style="display: none;" class="admin-panel">
+                    <h3>Add New Car</h3>
+                    <form id="add-car-form">
+                        <input type="text" placeholder="Car Name" id="car-name" required>
+                        <input type="number" placeholder="Year" id="car-year" required>
+                        <input type="text" placeholder="Make" id="car-make" required>
+                        <input type="text" placeholder="Model" id="car-model" required>
+                        <input type="number" placeholder="Price" id="car-price" required>
+                        <input type="number" placeholder="Mileage" id="car-mileage" required>
+                        <input type="text" placeholder="Image Path (src/images/...)" id="car-image" required>
+                        <button type="submit" class="btn btn-primary">Add Car</button>
+                    </form>
+                    <h3 style="margin-top: 30px;">Current Inventory</h3>
+                    <div id="car-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Kavin. All rights reserved.</p>
+            <p>Premium automotive dealer | Serving quality vehicles since 2015</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
